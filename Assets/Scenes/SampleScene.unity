@@ -403,7 +403,8 @@ GameObject:
   - component: {fileID: 148254550}
   - component: {fileID: 148254549}
   - component: {fileID: 148254548}
-  m_Layer: 0
+  - component: {fileID: 148254551}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -463,13 +464,28 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1661890017}
   - {fileID: 1564651334}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &148254551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148254547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6aaba18cd05bc04797f483ad28d9fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  m_bulletPrefab: {fileID: 9092734157213583664, guid: b7147adb4a6fdf447a09bfac312bfb5f, type: 3}
+  m_attackSpeed: 0
+  m_fireMode: 0
 --- !u!1 &162113722
 GameObject:
   m_ObjectHideFlags: 0
@@ -2596,7 +2612,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1564651334}
   - component: {fileID: 1564651335}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Collision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2673,7 +2689,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1661890017}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Art
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2979,7 +2995,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1958549579}
   - component: {fileID: 1958549580}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3114,7 +3130,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.30257, y: -2.58038, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 894927997}
