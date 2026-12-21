@@ -23,7 +23,6 @@ public class Entity : MonoBehaviour
         m_contactFilter.SetLayerMask(m_obstacleLayer);
         m_contactFilter.useTriggers = false;
     }
-
     public void MoveEntity(Vector2 movementValue)
     {
         if (m_rigidbody == null)
@@ -34,17 +33,10 @@ public class Entity : MonoBehaviour
         if (movement == Vector2.zero)
             return;
 
-        int hitCount = m_rigidbody.Cast(
-            movement.normalized,
-            m_contactFilter,
-            m_hits,
-            movement.magnitude
-        );
+        if (IsMovementBlocked(movement.normalized, movement.magnitude))
+            return;
 
-        if (hitCount == 0)
-        {
-            m_rigidbody.MovePosition(m_rigidbody.position + movement);
-        }
+        m_rigidbody.MovePosition(m_rigidbody.position + movement);
     }
 
     public void ChangeHealth(float changeAmount)
@@ -57,6 +49,21 @@ public class Entity : MonoBehaviour
 
     public virtual void OnDeath()
     {
-        // Death logic will go here
+        
+    }
+
+    public bool IsMovementBlocked(Vector2 direction, float distance)
+    {
+        if (m_rigidbody == null || distance <= 0)
+            return false;
+
+        int hitCount = m_rigidbody.Cast(
+            direction.normalized,
+            m_contactFilter,
+            m_hits,
+            distance
+        );
+
+        return hitCount > 0;
     }
 }
