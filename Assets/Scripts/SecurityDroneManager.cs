@@ -39,8 +39,7 @@ public class SecurityDroneManager : MonoBehaviour
 
         for (int i = m_SecurityDroneList.Count; i <  m_maxSecurityDroneAmount; i++)
         {
-            GameObject temp = Instantiate(m_SecurityDronePrefab);
-            m_SecurityDroneList.Add(temp.GetComponent<SecurityDroneController>());
+            
 
             int spawnSide = Random.Range(0, 4);
             Vector2 spawnPosition = Vector2.zero; 
@@ -61,6 +60,10 @@ public class SecurityDroneManager : MonoBehaviour
                     break;
 
             }
+
+            GameObject temp = Instantiate(m_SecurityDronePrefab);
+            temp.transform.position = spawnPosition;
+            m_SecurityDroneList.Add(temp.GetComponent<SecurityDroneController>());
         }
     }
 

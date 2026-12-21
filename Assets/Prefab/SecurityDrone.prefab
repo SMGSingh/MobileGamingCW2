@@ -76,7 +76,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   m_transform: {fileID: 0}
   m_health: 100
-  m_movementSpeed: 1
+  m_movementSpeed: 3
   m_attackDamage: 100
   m_targetMoveLocation: {x: 0, y: 0}
   m_damageCooldown: 0.25
