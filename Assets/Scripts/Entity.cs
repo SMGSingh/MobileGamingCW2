@@ -2,35 +2,61 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-
     public Transform m_transform;
-
+    public Rigidbody2D m_rigidbody;
     public float m_health = 100f;
-
     public float m_movementSpeed = 1f;
+    public float m_attackDamage = 5f;
 
-    public float m_attackDamage = 5f; 
+    private ContactFilter2D m_contactFilter;
 
+    public LayerMask m_obstacleLayer;
+
+    private RaycastHit2D[] m_hits = new RaycastHit2D[10];
+    
     private void OnEnable()
     {
         m_transform = transform;
+        m_rigidbody = GetComponent<Rigidbody2D>();
+
+        m_contactFilter = new ContactFilter2D();
+        m_contactFilter.SetLayerMask(m_obstacleLayer);
+        m_contactFilter.useTriggers = false;
     }
 
     public void MoveEntity(Vector2 movementValue)
     {
-        if (m_transform != null)
-            transform.position += new Vector3(movementValue.x * m_movementSpeed, movementValue.y * m_movementSpeed, 0) * Time.deltaTime;
+        if (m_rigidbody == null)
+            return;
+
+        Vector2 movement = movementValue * m_movementSpeed * Time.deltaTime;
+
+        if (movement == Vector2.zero)
+            return;
+
+        int hitCount = m_rigidbody.Cast(
+            movement.normalized,
+            m_contactFilter,
+            m_hits,
+            movement.magnitude
+        );
+
+        if (hitCount == 0)
+        {
+            m_rigidbody.MovePosition(m_rigidbody.position + movement);
+        }
     }
 
     public void ChangeHealth(float changeAmount)
     {
         m_health += changeAmount;
+
         if (m_health <= 0)
             OnDeath();
     }
 
     public virtual void OnDeath()
     {
-        // Death logic will go here 
+        // Death logic will go here
     }
 }

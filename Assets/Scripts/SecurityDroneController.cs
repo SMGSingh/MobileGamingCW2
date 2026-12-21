@@ -5,7 +5,7 @@ public class SecurityDroneController : Entity
     public Vector2 m_targetMoveLocation;
 
     public float m_damageCooldown = 0.25f;
-    float m_originalCooldown = 0.25f; 
+    float m_originalCooldown = 0.25f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,6 +23,9 @@ public class SecurityDroneController : Entity
 
     private void OnCollisionStay2D(Collision2D collision)
     {
+        if (collision.rigidbody == null)
+            return;
+
         if (collision.rigidbody.name.Contains("Bullet"))
         {
             ChangeHealth(-collision.rigidbody.GetComponent<BulletController>().m_damage);
@@ -40,7 +43,6 @@ public class SecurityDroneController : Entity
 
                 m_damageCooldown = m_originalCooldown;
             }
-
         }
     }
 
@@ -55,10 +57,12 @@ public class SecurityDroneController : Entity
 
     private void OnCollisionExit2D(Collision2D collision)
     {
+        if (collision.rigidbody == null)
+            return;
+
         if (collision.rigidbody.name.Contains("Player"))
         {
             m_damageCooldown = m_originalCooldown;
         }
-        
     }
 }

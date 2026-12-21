@@ -75,9 +75,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   m_transform: {fileID: 0}
+  m_rigidbody: {fileID: 0}
   m_health: 100
   m_movementSpeed: 3
   m_attackDamage: 100
+  m_obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 512
   m_targetMoveLocation: {x: 0, y: 0}
   m_damageCooldown: 0.25
 --- !u!1 &5064025516909616693
