@@ -52,6 +52,8 @@ public class PlayerController : Entity
 
     public override void OnDeath()
     {
-
+        GameOverController.instance.ShowGameOver();
+        Debug.Log("Game Over triggered!");
+        Destroy(gameObject);
     }
 }

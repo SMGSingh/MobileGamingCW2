@@ -74,13 +74,17 @@ public class SecurityDroneManager : MonoBehaviour
 
     public void ManageNPC()
     {
-        m_playerLocation = GameObject.FindGameObjectWithTag("Player").transform.position; 
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player == null)
+            return;
+
+        m_playerLocation = player.transform.position;
 
         foreach (SecurityDroneController nC in m_SecurityDroneList)
         {
             nC.m_movementSpeed = m_SecurityDroneSpeed;
-
-            nC.m_targetMoveLocation = m_playerLocation; 
+            nC.m_targetMoveLocation = m_playerLocation;
         }
     }
 
