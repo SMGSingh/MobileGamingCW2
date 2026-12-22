@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameOverController : MonoBehaviour
 {
     public static GameOverController instance;
 
     public GameObject m_gameOverPanel;
+    public TMP_Text m_survivalTimeText;
 
     void Awake()
     {
@@ -15,6 +17,10 @@ public class GameOverController : MonoBehaviour
 
     public void ShowGameOver()
     {
+        m_survivalTimeText.text =
+            "Survival Time: " +
+            StopwatchController.instance.GetSurvivalTime();
+
         m_gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
     }
