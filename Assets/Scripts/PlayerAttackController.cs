@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.InputSystem; 
 
 [RequireComponent(typeof(PlayerController))]
 public class PlayerAttackController : MonoBehaviour
@@ -9,6 +10,8 @@ public class PlayerAttackController : MonoBehaviour
     public GameObject m_bulletPrefab;
 
     public float m_attackSpeed;
+
+    Vector3 aimPosition; 
 
     public enum m_FireMode
     {
@@ -37,15 +40,12 @@ public class PlayerAttackController : MonoBehaviour
 
     void PlayerInput()
     {
-        Vector3 aimPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
         aimPosition.z = 0;
 
-        Vector3 aimDirection = aimPosition - transform.position;
+        Vector3 aimDirection = aimPosition.normalized;
 
-        aimDirection = aimDirection.normalized;
-
-        if (Input.GetKeyDown(KeyCode.Mouse0) && !m_isReloading)
+        if (aimPosition != Vector3.zero && !m_isReloading)
         {
             SpawnBullet(aimDirection);
         }
@@ -75,5 +75,10 @@ public class PlayerAttackController : MonoBehaviour
 
         m_currentBullets = m_maxBullets;
         m_isReloading = false;
+    }
+
+    public void OnAttack(InputValue value)
+    {
+        aimPosition = value.Get<Vector2>();
     }
 }
