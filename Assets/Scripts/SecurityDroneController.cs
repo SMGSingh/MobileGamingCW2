@@ -33,7 +33,7 @@ public class SecurityDroneController : Entity
             m_avoidanceLookAhead
         );
 
-        // Check whether if direct route to player is clear
+        // Checks if direct route to player is clear
         bool directPathBlocked = IsMovementBlocked(
             targetMovementDirection,
             checkDistance
